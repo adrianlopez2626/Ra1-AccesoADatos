@@ -85,4 +85,22 @@ public class GestorFicheros {
             }
         });
     }
+
+    /** Crea un fichero temporal en la misma carpeta que el destino. */
+    public Path crearTemporalJuntoA(Path destino) throws IOException {
+        Path padre = destino.toAbsolutePath().getParent();
+        if (padre != null) {
+            Files.createDirectories(padre);
+        }
+        return Files.createTempFile(padre, "tmp_", ".tmp");
+    }
+
+    /** Sustituye el destino por el temporal (intentando movimiento atómico). */
+    public void reemplazar(Path temporal, Path destino) throws IOException {
+        try {
+            Files.move(temporal, destino, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } catch (AtomicMoveNotSupportedException e) {
+            Files.move(temporal, destino, StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
 }
