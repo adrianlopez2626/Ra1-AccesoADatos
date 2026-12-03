@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taller fecha="2026-10-15">
+    <reparacion id="1">
+        <matricula>1234ABC</matricula>
+        <servicio>Cambio aceite &amp; filtros</servicio>
+        <coste moneda="EUR">125.50</coste>
+        <horas>2</horas>
+    </reparacion>
+    <reparacion id="2">
+        <matricula>5678DEF</matricula>
+        <servicio>Sustitucion pastillas freno</servicio>
+        <coste moneda="EUR">180.00</coste>
+        <horas>3</horas>
+    </reparacion>
+    <reparacion id="3">
+        <matricula>9012GHI</matricula>
+        <servicio>Revision pre-ITV completa</servicio>
+        <coste moneda="EUR">95.00</coste>
+        <horas>1</horas>
+    </reparacion>
+    <reparacion id="4">
+        <matricula>3456JKL</matricula>
+        <servicio>Cambio kit distribucion</servicio>
+        <coste moneda="EUR">640.75</coste>
+        <horas>6</horas>
+    </reparacion>
+    <reparacion id="5">
+        <matricula>7890MNO</matricula>
+        <servicio>Alineacion &amp; equilibrado</servicio>
+        <coste moneda="EUR">65.00</coste>
+        <horas>1</horas>
+    </reparacion>
+    <reparacion id="6">
+        <matricula>2345PQR</matricula>
+        <servicio>Reparacion aire acondicionado</servicio>
+        <coste moneda="EUR">210.40</coste>
+        <horas>3</horas>
+    </reparacion>
+</taller>

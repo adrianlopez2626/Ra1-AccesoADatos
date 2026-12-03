@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taller fecha="2026-11-30">
+    <reparacion id="1">
+        <matricula>1234ABC</matricula>
+        <servicio>Frenos</servicio>
+        <coste moneda="EUR">-25.00</coste>
+        <horas>2</horas>
+    </reparacion>
+</taller>

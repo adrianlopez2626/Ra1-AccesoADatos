@@ -3,6 +3,8 @@ package ad.ra1.app;
 import ad.ra1.ficheros.AccesoFicheros;
 import ad.ra1.ficheros.GestorFicheros;
 import ad.ra1.modelo.Reparacion;
+import ad.ra1.servicio.ReparacionException;
+import ad.ra1.servicio.ServicioTaller;
 import ad.ra1.xml.ConversorXml;
 import ad.ra1.xml.EscritorXml;
 import ad.ra1.xml.LectorXml;
@@ -12,7 +14,7 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Demostración práctica del taller mecánico (Apartados 1 a 5). */
+/** Demostración completa del taller mecánico (Apartados 1 a 6). */
 public class Main {
 
     public static void main(String[] args) throws Exception {
@@ -21,9 +23,10 @@ public class Main {
         LectorXml lectorXml = new LectorXml();
         EscritorXml escritorXml = new EscritorXml();
         ConversorXml conversorXml = new ConversorXml();
+        ServicioTaller servicioTaller = new ServicioTaller();
 
         Path origenCsv = Path.of("datos", "reparaciones.csv");
-        Path origenXml = Path.of("datos", "reparaciones.xml");
+        Path origenXml = Path.of("datos", "Reparaciones.xml");
 
         // Apartado 1: directorios, copia, listado, búsqueda, seguridad y borrado
         Path carpeta = Path.of("salida", "informes", "2026");
@@ -77,5 +80,17 @@ public class Main {
         conversorXml.transformar(xmlDom, Path.of("xslt", "taller-csv.xsl"), Path.of("salida", "reparaciones.csv"));
         conversorXml.convertirAJson(xmlDom, Path.of("salida", "reparaciones.json"));
         System.out.println("Conversiones HTML, CSV y JSON generadas en salida/.");
+
+        // Apartado 6: control de errores propios con XML malformado, XXE y coste negativo
+        for (String nombreError : List.of(
+                "taller-malformado.xml",
+                "taller-peligroso.xml",
+                "taller-coste-erroneo.xml")) {
+            try {
+                servicioTaller.cargarReparacionesXml(Path.of("datos", nombreError));
+            } catch (ReparacionException e) {
+                System.out.println("Error controlado [" + e.getCodigo() + "] en " + nombreError + ": " + e.getMessage());
+            }
+        }
     }
 }
